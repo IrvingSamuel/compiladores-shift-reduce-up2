@@ -170,3 +170,21 @@ class ShiftReduceParser:
                 f"│ {s.input_rest:<{w_input}} "
                 f"│ {s.action:<{w_action}} "
             )
+
+    def export_csv(self, path: str) -> None:
+        """
+        Exporta o trace para um arquivo CSV com colunas:
+        Passo, Pilha, Entrada, Ação.
+
+        Uso: parser.export_csv("trace.csv")
+        """
+        import csv
+
+        if not self.steps:
+            raise RuntimeError("Nenhum passo para exportar — execute parse() primeiro.")
+
+        with open(path, "w", newline="", encoding="utf-8") as fh:
+            writer = csv.writer(fh)
+            writer.writerow(["Passo", "Pilha", "Entrada", "Ação"])
+            for s in self.steps:
+                writer.writerow([s.number, s.stack_display, s.input_rest, s.action])
