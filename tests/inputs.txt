@@ -1,0 +1,18 @@
+# Casos de teste para o simulador Shift-Reduce
+# Linhas começando com '#' são ignoradas.
+# Uma expressão por linha — tokens separados por espaço.
+
+# Caso 1: expressão simples
+id + num
+
+# Caso 2: precedência de * sobre +
+id + num * id
+
+# Caso 3: parênteses forçam ordem de avaliação
+( id + num ) * id
+
+# Caso 4: multiplicação simples
+num * num
+
+# Caso 5: expressão com identificadores e parênteses aninhados
+( id * ( num + id ) )
