@@ -40,16 +40,16 @@ def run_input(source: str, label: str | None = None) -> bool:
 
     print(f"  Tokens : {' '.join(tokens)}\n")
 
-    parser = ShiftReduceParser(tokens)
+    sr_parser = ShiftReduceParser(tokens)
     try:
-        parser.parse()
-        parser.print_trace()
+        sr_parser.parse()
+        sr_parser.print_trace()
         print("\n  Resultado: ACEITO\n")
-        return True
+        return True, sr_parser
     except ParseError as exc:
         print(f"[ERRO DE SINTAXE]\n{exc}")
         print("\n  Resultado: REJEITADO\n")
-        return False
+        return False, sr_parser
 
 
 def print_grammar() -> None:
@@ -88,6 +88,11 @@ Exemplos:
         action="store_true",
         help="Exibe a gramática embutida e sai.",
     )
+    parser.add_argument(
+        "--export-csv",
+        metavar="ARQUIVO.csv",
+        help="Exporta o trace da última expressão para um arquivo CSV.",
+    )
 
     args = parser.parse_args()
 
@@ -113,11 +118,15 @@ Exemplos:
 
         all_ok = True
         for expr in lines:
-            ok = run_input(expr)
+            ok, _ = run_input(expr)
             all_ok = all_ok and ok
         sys.exit(0 if all_ok else 1)
 
-    run_input(args.expression)
+    ok, sr_parser = run_input(args.expression)
+
+    if args.export_csv and sr_parser.steps:
+        sr_parser.export_csv(args.export_csv)
+        print(f"  Trace exportado para: {args.export_csv}")
 
 
 if __name__ == "__main__":
